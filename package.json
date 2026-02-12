@@ -9,7 +9,15 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@types/marked": "^5.0.2",
+    "docx": "^9.5.1",
+    "formidable": "^3.5.4",
+    "groq-sdk": "^0.37.0",
+    "html-pdf-node": "^1.0.7",
+    "marked": "^17.0.2",
     "next": "16.1.6",
+    "pdf-parse": "^1.1.1",
+    "pdfjs-dist": "^4.4.168",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },
