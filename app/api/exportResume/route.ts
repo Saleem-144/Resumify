@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } from "docx";
-// @ts-ignore
-import html_to_pdf from "html-pdf-node";
-import { marked } from "marked";
 
 export async function POST(req: NextRequest) {
   try {
@@ -55,7 +52,7 @@ export async function POST(req: NextRequest) {
             text: trimmed.replace(/## |\*/g, "").toUpperCase(),
             heading: HeadingLevel.HEADING_2,
             border: {
-              bottom: { color: "2563EB", space: 1, style: "single", size: 6 },
+              bottom: { color: "06B6D4", space: 1, style: "single", size: 6 },
             },
             spacing: { before: 300, after: 150 },
           }));
@@ -111,142 +108,6 @@ export async function POST(req: NextRequest) {
         headers: {
           "Content-Type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
           "Content-Disposition": "attachment; filename=resume.docx",
-        },
-      });
-    } else if (format === "pdf") {
-      // Replicating the DOCX style in PDF (HTML)
-      const lines = resumeText.split("\n");
-      let htmlContent = `
-        <!DOCTYPE html>
-        <html>
-        <head>
-          <style>
-            * { box-sizing: border-box; }
-            body { 
-              font-family: 'Arial', sans-serif; 
-              line-height: 1.35; 
-              padding: 40px 50px; 
-              color: #000000; 
-              font-size: 10.5pt;
-              background: white;
-            }
-            .container {
-              max-width: 850px;
-              margin: 0 auto;
-            }
-            .header { text-align: center; margin-bottom: 5px; }
-            h1 { 
-              font-size: 22pt; 
-              font-weight: bold; 
-              margin: 0; 
-              text-transform: uppercase; 
-              color: #000;
-            }
-            .contact { 
-              font-size: 10pt; 
-              color: #333; 
-              margin-top: 2px; 
-              text-align: center;
-              margin-bottom: 15px;
-            }
-            h2 { 
-              font-size: 12pt; 
-              font-weight: bold; 
-              color: #2563eb; 
-              text-transform: uppercase; 
-              border-bottom: 1.5pt solid #2563eb; 
-              padding-bottom: 2px; 
-              margin-top: 18px; 
-              margin-bottom: 8px;
-            }
-            .role-line { 
-              font-weight: bold;
-              font-size: 11pt;
-              margin-top: 8px;
-              margin-bottom: 2px;
-            }
-            .entity {
-              font-weight: normal;
-              font-style: italic;
-            }
-            .date { 
-              font-style: italic; 
-              color: #4b5563; 
-              font-size: 9pt; 
-              margin-bottom: 5px;
-            }
-            ul { margin: 4px 0 10px 20px; padding: 0; list-style-type: disc; }
-            li { margin-bottom: 3px; color: #111; }
-            strong { font-weight: bold; }
-            em { font-style: italic; }
-            p { margin: 0 0 8px 0; }
-          </style>
-        </head>
-        <body>
-          <div class="container">
-      `;
-
-      let inList = false;
-
-      const cleanMD = (text: string) => {
-        return text
-          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-          .replace(/\*(.*?)\*/g, "<em>$1</em>")
-          .replace(/\*/g, ""); // Remove any stray asterisks
-      };
-
-      lines.forEach((line) => {
-        const trimmed = line.trim();
-        if (!trimmed) {
-          if (inList) { htmlContent += `</ul>`; inList = false; }
-          return;
-        }
-
-        if (trimmed.startsWith("# ")) {
-          htmlContent += `<div class="header"><h1>${trimmed.replace(/# |\*/g, "").toUpperCase()}</h1>`;
-        } else if (trimmed.startsWith("CONTACT: ")) {
-          htmlContent += `<div class="contact">${trimmed.replace(/CONTACT: |\*/g, "")}</div></div>`;
-        } else if (trimmed.startsWith("## ")) {
-          if (inList) { htmlContent += `</ul>`; inList = false; }
-          htmlContent += `<h2>${trimmed.replace(/## |\*/g, "").toUpperCase()}</h2>`;
-        } else if (trimmed.startsWith("### ")) {
-          if (inList) { htmlContent += `</ul>`; inList = false; }
-          const content = trimmed.replace("### ", "");
-          const parts = content.split("|");
-          let rolePart = parts[0] ? parts[0].trim().replace(/\*/g, "") : "";
-          let entityPart = parts[1] ? parts[1].trim().replace(/\*/g, "") : "";
-          
-          htmlContent += `<div class="role-line">${rolePart}${entityPart ? ` | <span class="entity">${entityPart}</span>` : ""}</div>`;
-        } else if (trimmed.startsWith("DATE: ")) {
-          if (inList) { htmlContent += `</ul>`; inList = false; }
-          htmlContent += `<div class="date">${trimmed.replace(/DATE: |\*/g, "")}</div>`;
-        } else if (trimmed.startsWith("- ")) {
-          const content = cleanMD(trimmed.slice(2));
-          if (!inList) {
-            htmlContent += `<ul>`;
-            inList = true;
-          }
-          htmlContent += `<li>${content}</li>`;
-        } else {
-          if (inList) { htmlContent += `</ul>`; inList = false; }
-          const content = cleanMD(trimmed);
-          htmlContent += `<p>${content}</p>`;
-        }
-      });
-
-      if (inList) htmlContent += `</ul>`;
-      htmlContent += "</div></body></html>";
-
-      const options = { format: "A4" };
-      const file = { content: htmlContent };
-
-      // html-pdf-node uses a Promise-based API for generatePdf
-      const pdfBuffer = await html_to_pdf.generatePdf(file, options);
-
-      return new NextResponse(pdfBuffer, {
-        headers: {
-          "Content-Type": "application/pdf",
-          "Content-Disposition": "attachment; filename=resume.pdf",
         },
       });
     }
