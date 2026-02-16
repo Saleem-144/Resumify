@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import Groq from "groq-sdk";
-
-const client = new Groq({ apiKey: process.env.GROQ_API_KEY });
+import { callAI } from "@/lib/ai";
 
 export async function POST(req: NextRequest) {
   try {
-    const { resumeText, jobDescription } = await req.json();
+    const { resumeText, jobDescription, template = "modern" } = await req.json();
 
     if (!resumeText || !jobDescription) {
       return NextResponse.json(
@@ -14,11 +12,22 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    let styleInstruction = "";
+    if (template === "executive") {
+      styleInstruction = 'Follow the "Executive" professional style: classic, authoritative, and traditional. Use conservative spacing and formal tone.';
+    } else if (template === "minimal") {
+      styleInstruction = 'Follow the "Minimalist" style: extremely clean, whitespace-focused, and essentialist. Only include high-impact information.';
+    } else if (template === "compact") {
+      styleInstruction = 'Follow the "Data Compact" style: density-focused, metrics-heavy, and information-rich. Use efficient spacing to fit deep experience.';
+    } else {
+      styleInstruction = 'Follow the "FlowCV" professional style: clean, modern, and structured.';
+    }
+
     const prompt = `
 You are an expert HR professional and ATS optimization specialist.
 
-Rewrite the following resume to be fully ATS-friendly and tailored for this job. 
-Follow the "FlowCV" professional style: clean, modern, and structured.
+Rewrite the following resume to be fully ATS-friendly and tailored for this job.
+${styleInstruction}
 
 CRITICAL INSTRUCTIONS:
 1. Add a "PROFESSIONAL SUMMARY" section right after the contact info. In this section, write 3-4 sentences explaining why the candidate is a PERFECT fit for this specific job, highlighting key skills and experiences that match the job description.
@@ -48,20 +57,8 @@ Return the answer strictly in this JSON format:
 }
 `;
 
-    const completion = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
-      messages: [{ role: "user", content: prompt }],
-      temperature: 0.3,
-      response_format: { type: "json_object" },
-    });
-
-    const content = completion.choices[0].message.content;
-
-    if (!content) {
-      throw new Error("No content received from AI model");
-    }
-
-    return NextResponse.json(JSON.parse(content));
+    const data = await callAI(prompt);
+    return NextResponse.json(data);
   } catch (error: any) {
     console.error("Error generating resume/cover letter:", error);
     return NextResponse.json(

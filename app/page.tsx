@@ -11,13 +11,14 @@ export default function Home() {
               <div className="bg-[#a2f4fd] text-slate-900 p-2 rounded-xl flex items-center justify-center shadow-lg shadow-[#a2f4fd]/20">
                 <span className="material-symbols-outlined text-2xl font-bold">auto_awesome</span>
               </div>
-              <span className="text-2xl font-bold tracking-tight text-slate-900">Resumify</span>
+              <span className="text-2xl font-bold tracking-tight text-slate-900">ATSvolution</span>
             </div>
             <div className="hidden md:flex items-center gap-10">
               <Link className="text-sm font-semibold text-[#06B6D4]" href="/">Home</Link>
-              <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/builder">Generate Resume</Link>
-              <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="#how-to-use">How to Use</Link>
-              <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="#mission">Our Mission</Link>
+              <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/templates">Templates</Link>
+              <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/score">Check Score</Link>
+              <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/how-to-use">How to Use</Link>
+              <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/mission">Our Mission</Link>
             </div>
             <div>
               <Link href="/builder">
@@ -54,7 +55,7 @@ export default function Home() {
                   </button>
                 </Link>
                 <button className="flex-1 sm:flex-none bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-10 py-5 rounded-2xl font-bold text-lg transition-all duration-200 shadow-sm hover:scale-[1.02] active:scale-[0.98] focus:ring-2 focus:ring-[#a2f4fd] outline-none">
-                  How to Use Resumify
+                  How to Use 
                 </button>
               </div>
             </div>
@@ -80,6 +81,67 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      {/* Templates Section */}
+      <section id="templates" className="py-32 bg-white border-y border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-20">
+            <h2 className="text-3xl md:text-4xl font-semibold mb-6 tracking-tight text-slate-900">Choose Your Success Blueprint</h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto font-medium">Every template we offer is 100% ATS-friendly, hand-crafted to pass the bots and impress the humans.</p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { 
+                id: 'modern',
+                name: 'The Modern Professional', 
+                desc: 'The gold standard for tech, creative, and modern industries. Bold but clean.', 
+                color: 'bg-[#a2f4fd]/20',
+                image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80&w=400'
+              },
+              { 
+                id: 'executive',
+                name: 'The Executive Serif', 
+                desc: 'A classic, authoritative design for senior leadership, law, and finance roles.', 
+                color: 'bg-slate-100',
+                image: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&q=80&w=400'
+              },
+              { 
+                id: 'minimal',
+                name: 'The Clean Minimalist', 
+                desc: 'Focus purely on your impact. Perfect for those who let their work speak for itself.', 
+                color: 'bg-indigo-50/30',
+                image: 'https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?auto=format&fit=crop&q=80&w=400'
+              },
+              { 
+                id: 'compact',
+                name: 'The Data Compact', 
+                desc: 'Designed for high-impact metrics and extensive experience. Every pixel counts.', 
+                color: 'bg-cyan-50/30',
+                image: 'https://images.unsplash.com/photo-1507206130118-b5907f817163?auto=format&fit=crop&q=80&w=400'
+              }
+            ].map((t, i) => (
+              <div key={i} className="group relative bg-white rounded-3xl p-4 border border-slate-200 hover:border-[#a2f4fd] transition-all hover:shadow-2xl hover:shadow-[#a2f4fd]/10 overflow-hidden">
+                <div className={`${t.color} rounded-2xl aspect-[3/4] mb-6 overflow-hidden relative`}>
+                  <img 
+                    src={t.image} 
+                    alt={t.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-8">
+                    <Link href={`/builder?template=${t.id}`}>
+                      <button className="bg-white text-slate-900 px-6 py-2.5 rounded-xl font-bold text-sm shadow-xl hover:scale-105 active:scale-95 transition-all">
+                        Use Template
+                      </button>
+                    </Link>
+                  </div>
+                </div>
+                <h4 className="text-lg font-bold text-slate-900 mb-2 px-2">{t.name}</h4>
+                <p className="text-sm text-slate-500 leading-relaxed px-2 line-clamp-2">{t.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Step by Step */}
       <section id="how-to-use" className="py-32 bg-white">
@@ -216,7 +278,7 @@ export default function Home() {
           <div className="relative z-10">
             <h2 className="text-4xl md:text-6xl font-semibold text-white mb-10 tracking-tight leading-tight">Ready for a Stress-Free <br className="hidden md:block" /> Job Search?</h2>
             <p className="text-slate-300 text-xl mb-14 max-w-2xl mx-auto font-medium leading-relaxed">
-              Join thousands of confident job seekers who unlocked their potential with Resumify. Your next adventure starts here.
+              Join thousands of confident job seekers who unlocked their potential with ATSvolution. Your next adventure starts here.
             </p>
             <Link href="/builder">
               <button className="bg-[#a2f4fd] text-slate-900 px-14 py-6 rounded-2xl font-bold text-xl shadow-2xl hover:scale-105 transition-all active:scale-95">
@@ -233,7 +295,7 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-16 mb-24">
             <div className="col-span-2">
               <div className="flex items-center gap-3 mb-10">
-                <span className="text-2xl font-bold tracking-tight text-slate-900">Resumify</span>
+                <span className="text-2xl font-bold tracking-tight text-slate-900">ATSvolution</span>
               </div>
               <p className="text-lg text-slate-600 leading-relaxed max-w-xs">
                 Helping you beat the bots and get hired faster with empathy and ease.
@@ -264,7 +326,7 @@ export default function Home() {
             </div>
           </div>
           <div className="pt-16 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-10">
-            <p className="text-slate-500 font-medium text-sm">© 2024 Resumify AI. Made with confidence for you.</p>
+            <p className="text-slate-500 font-medium text-sm">© 2024 ATSvolution AI. Made with confidence for you.</p>
             <div className="flex gap-10">
               <Link aria-label="Facebook" className="text-slate-400 hover:text-[#06B6D4] transition-all hover:scale-110" href="#">
                 <svg className="w-8 h-8 fill-current" viewBox="0 0 24 24">

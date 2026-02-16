@@ -10,7 +10,7 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Resumify - Unlock Your Career Potential",
+  title: "ATSvolution - Unlock Your Career Potential",
   description: "AI-powered resume optimization for modern job seekers.",
 };
 
