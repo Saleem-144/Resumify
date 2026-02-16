@@ -79,6 +79,7 @@ export default function ScorePage() {
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/">Home</Link>
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/templates">Templates</Link>
               <Link className="text-sm font-semibold text-[#06B6D4]" href="/score">Check Score</Link>
+              <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/ats-guide">ATS Guide</Link>
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/how-to-use">How to Use</Link>
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/mission">Our Mission</Link>
             </div>

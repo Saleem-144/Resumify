@@ -8,6 +8,7 @@ export default function ResumeBuilder() {
   const searchParams = useSearchParams();
   const [file, setFile] = useState<File | null>(null);
   const [jobDescription, setJobDescription] = useState("");
+  const [linkedinUrl, setLinkedinUrl] = useState("");
   const [resumeText, setResumeText] = useState("");
   const [generatedResume, setGeneratedResume] = useState("");
   const [generatedCoverLetter, setGeneratedCoverLetter] = useState("");
@@ -69,6 +70,7 @@ export default function ResumeBuilder() {
           resumeText: extractedText,
           jobDescription,
           template,
+          linkedinUrl,
         }),
       });
 
@@ -134,6 +136,7 @@ export default function ResumeBuilder() {
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/">Home</Link>
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/templates">Templates</Link>
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/score">Check Score</Link>
+              <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/ats-guide">ATS Guide</Link>
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/how-to-use">How to Use</Link>
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/mission">Our Mission</Link>
             </div>
@@ -262,15 +265,29 @@ export default function ResumeBuilder() {
                       <div className="size-8 rounded-lg bg-[#a2f4fd]/20 text-[#0e7490] flex items-center justify-center">
                         <span className="material-symbols-outlined text-sm font-bold">description</span>
                       </div>
-                      <h2 className="text-lg font-bold text-slate-900 uppercase tracking-wider">3. Target Role</h2>
+                      <h2 className="text-lg font-bold text-slate-900 uppercase tracking-wider">3. Target Role & Profile</h2>
                     </div>
-                    <textarea
-                      rows={6}
-                      className="block w-full rounded-[2rem] border-slate-100 bg-slate-50/50 border p-6 shadow-inner focus:bg-white focus:border-[#a2f4fd] focus:ring-[#a2f4fd] transition-all sm:text-sm resize-none"
-                      placeholder="Paste the job description here..."
-                      value={jobDescription}
-                      onChange={(e) => setJobDescription(e.target.value)}
-                    />
+                    <div className="space-y-4">
+                      <textarea
+                        rows={6}
+                        className="block w-full rounded-[2rem] border-slate-100 bg-slate-50/50 border p-6 shadow-inner focus:bg-white focus:border-[#a2f4fd] focus:ring-[#a2f4fd] transition-all sm:text-sm resize-none"
+                        placeholder="Paste the job description here..."
+                        value={jobDescription}
+                        onChange={(e) => setJobDescription(e.target.value)}
+                      />
+                      <div className="relative">
+                        <div className="absolute inset-y-0 left-6 flex items-center pointer-events-none">
+                          <span className="material-symbols-outlined text-slate-400 text-lg">link</span>
+                        </div>
+                        <input
+                          type="url"
+                          className="block w-full rounded-full border-slate-100 bg-slate-50/50 border py-4 pl-14 pr-6 shadow-inner focus:bg-white focus:border-[#a2f4fd] focus:ring-[#a2f4fd] transition-all sm:text-sm"
+                          placeholder="LinkedIn URL (Optional)"
+                          value={linkedinUrl}
+                          onChange={(e) => setLinkedinUrl(e.target.value)}
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
 

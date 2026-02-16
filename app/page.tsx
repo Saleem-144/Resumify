@@ -17,6 +17,7 @@ export default function Home() {
               <Link className="text-sm font-semibold text-[#06B6D4]" href="/">Home</Link>
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/templates">Templates</Link>
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/score">Check Score</Link>
+              <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/ats-guide">ATS Guide</Link>
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/how-to-use">How to Use</Link>
               <Link className="text-sm font-semibold text-slate-600 hover:text-[#06B6D4] transition-colors duration-200" href="/mission">Our Mission</Link>
             </div>
@@ -240,6 +241,14 @@ export default function Home() {
               <p>
                 An <span className="font-semibold text-slate-900 border-b-2 border-[#a2f4fd]/30 pb-1">ATS-friendly resume</span> is simply one that speaks the librarian's language. By using clean structures and the right keywords from the job description, you ensure your qualifications are heard loud and clear.
               </p>
+              <div className="pt-6">
+                <Link href="/score">
+                  <button className="bg-slate-900 text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-slate-800 shadow-xl transition-all hover:scale-105 active:scale-95 flex items-center gap-3 mx-auto">
+                    Check My ATS Score Now
+                    <span className="material-symbols-outlined">analytics</span>
+                  </button>
+                </Link>
+              </div>
             </div>
           </div>
         </div>

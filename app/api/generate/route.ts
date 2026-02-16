@@ -3,7 +3,7 @@ import { callAI } from "@/lib/ai";
 
 export async function POST(req: NextRequest) {
   try {
-    const { resumeText, jobDescription, template = "modern" } = await req.json();
+    const { resumeText, jobDescription, template = "modern", linkedinUrl = "" } = await req.json();
 
     if (!resumeText || !jobDescription) {
       return NextResponse.json(
@@ -30,13 +30,15 @@ Rewrite the following resume to be fully ATS-friendly and tailored for this job.
 ${styleInstruction}
 
 CRITICAL INSTRUCTIONS:
-1. Add a "PROFESSIONAL SUMMARY" section right after the contact info. In this section, write 3-4 sentences explaining why the candidate is a PERFECT fit for this specific job, highlighting key skills and experiences that match the job description.
-2. Focus HEAVILY on the keywords and requirements mentioned in the Job Description. Ensure the skills and experience descriptions use the same terminology as the job posting to maximize ATS score.
-3. Highlight specific achievements and quantify them where possible.
+1. QUANTIFY IMPACT: This is the most important rule. For every responsibility or achievement, use numbers, percentages, dollar amounts, or timeframes. Show EXACTLY what was achieved (e.g., "Increased sales by 20%" instead of "Helped with sales").
+2. NO REPETITION: STRICTLY avoid using the same action verbs or industry keywords repeatedly. Do not start multiple bullet points with the same word (e.g., don't use "Managed" more than once). Use a diverse range of high-impact synonyms and active verbs (e.g., "Orchestrated," "Spearheaded," "Catalyzed," "Engineered," "Pioneered," "Architected") to demonstrate strong linguistic understanding and leadership.
+3. PERFECT SPELLING AND GRAMMAR: The final document must be 100% error-free. Ensure professional tone and impeccable syntax throughout.
+4. PROFESSIONAL SUMMARY: Add a "PROFESSIONAL SUMMARY" section right after the contact info. In this section, write 3-4 sentences explaining why the candidate is a PERFECT fit for this specific job, highlighting key skills and experiences that match the job description.
+5. KEYWORD TARGETING: Focus HEAVILY on the keywords and requirements mentioned in the Job Description. Ensure the skills and experience descriptions use the same terminology as the job posting to maximize ATS score.
 
 Formatting rules for the resumeText:
 1. Use "# NAME" for the top header (Uppercase).
-2. Use "CONTACT: email | phone | location" for the second line.
+2. Use "CONTACT: email | phone | location${linkedinUrl ? ` | ${linkedinUrl}` : ""}" for the second line. Ensure all contact details are extracted from the original resume or provided.
 3. Use "## SECTION NAME" for section headers (e.g., ## PROFESSIONAL SUMMARY, ## EDUCATION, ## EXPERIENCE, ## PROJECTS). All section headers must be UPPERCASE.
 4. For each entry in Experience or Education:
    - Use "### **Role/Degree** | *Entity/School*"
